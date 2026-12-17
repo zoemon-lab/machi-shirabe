@@ -1,0 +1,27 @@
+{
+  "name": "マチシラベ｜地域学習シートと問いづくり",
+  "short_name": "マチシラベ",
+  "description": "海外でも日本でも、いま住んでいる街を調べる学習の道具です。街の名前を入れると、食べ物・交通・水・歴史・言葉など12のテーマから調べる問いを作ります。問いを育てるチェック、見学のメモ用紙、インタビュー用紙、日本とくらべる表、出典の書き方、発表",
+  "id": "/machi-shirabe/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f6f8",
+  "theme_color": "#0f766e",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
