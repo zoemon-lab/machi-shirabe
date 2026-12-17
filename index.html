@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'none'; form-action 'none'">
+<title>マチシラベ｜住んでいる街が教科書になる。問いから発表まで</title>
+<meta name="description" content="海外でも日本でも、いま住んでいる街を調べる学習の道具です。街の名前を入れると、食べ物・交通・水・歴史・言葉など12のテーマから調べる問いを作ります。問いを育てるチェック、見学のメモ用紙、インタビュー用紙、日本とくらべる表、出典の書き方、発表の骨組みまで。書いた内容は端末に残り、シートを印刷できます。">
+<meta name="theme-color" content="#0f766e">
+<meta property="og:title" content="マチシラベ｜住んでいる街が教科書になる。問いから発表まで">
+<meta property="og:type" content="website">
+<meta property="og:description" content="海外でも日本でも、いま住んでいる街を調べる学習の道具です。街の名前を入れると、食べ物・交通・水・歴史・言葉など12のテーマから調べる問いを作ります。問いを育てるチェック、見学のメモ用紙、インタビュー用紙、日本とくらべる表、出典の書き方、発表の骨組みまで。書いた内容は端末に残り、シートを印刷できます。">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="マチシラベ">
+<style id="pagecss">@page{size:A4 portrait;margin:10mm}</style>
+<style>
+:root{--a:#0f766e}
+:root{
+  --bg:#f4f6f8; --card:#fff; --text:#1f2a30; --muted:#67757d; --line:#e0e6ea; --line2:#bccad2;
+  --a3:color-mix(in srgb,var(--a) 13%,#fff); --a2:color-mix(in srgb,var(--a) 78%,#000);
+  --r:#e0453a; --b:#2f6fd6; --o:#f08a24; --g:#22a06b;
+  --shadow:0 6px 24px rgba(20,40,60,.08); --rad:18px;
+  --font:ui-rounded,"Hiragino Maru Gothic ProN","Hiragino Sans","Zen Maru Gothic","Yu Gothic UI","Meiryo",sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0f1417;--card:#181f23;--text:#e5ecef;--muted:#98a6ad;--line:#2a3439;--line2:#45535a;
+    --a3:color-mix(in srgb,var(--a) 22%,#181f23);--a2:color-mix(in srgb,var(--a) 60%,#fff);--shadow:0 6px 24px rgba(0,0,0,.4)}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+.hide{display:none!important}
+.wrap{max-width:1200px;margin:0 auto;padding:10px 14px calc(60px + env(safe-area-inset-bottom))}
+header.top{display:flex;align-items:center;gap:10px;padding:6px 2px 10px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;cursor:pointer}
+.logo .ic{width:40px;height:40px;border-radius:12px;background:var(--a);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;flex:none;font-family:"Hiragino Sans",sans-serif}
+.logo small{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+nav.tabs{display:flex;gap:6px;margin:0 0 14px;overflow-x:auto;padding-bottom:2px}
+nav.tabs button{flex:none;padding:9px 15px;border-radius:999px;font-weight:800;background:var(--card);border:2px solid var(--line);color:var(--muted)}
+nav.tabs button.on{background:var(--a);border-color:var(--a);color:#fff}
+.card{background:var(--card);border-radius:var(--rad);box-shadow:var(--shadow);padding:16px 18px;margin:0 0 14px;border:1px solid var(--line)}
+.card h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.card h2 .sub{font-size:12.5px;color:var(--muted);font-weight:700}
+.card h2 .r{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+.card h3{font-size:15px;margin:14px 0 6px}
+.muted{color:var(--muted)}.small{font-size:13px}.b{font-weight:800}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.lbl{font-weight:800;font-size:13.5px;margin:14px 0 6px}
+.lbl:first-child{margin-top:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:999px;font-weight:800;background:var(--a3);color:var(--a2);white-space:nowrap;transition:transform .12s}
+.btn:active{transform:scale(.96)}
+.btn.main{background:var(--a);color:#fff;box-shadow:0 8px 20px color-mix(in srgb,var(--a) 30%,transparent)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--text)}
+.btn.sm{padding:6px 12px;font-size:13.5px}
+.btn.warn{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 12px;border-radius:999px;background:var(--bg);font-size:14px;font-weight:800;border:2px solid var(--line);white-space:nowrap}
+.chip.on{background:var(--a);border-color:var(--a);color:#fff}
+.chip.sm{padding:3px 9px;font-size:12.5px}
+.seg{display:inline-flex;background:var(--bg);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap;border:1px solid var(--line)}
+.seg button{padding:6px 11px;border-radius:9px;font-weight:800;font-size:13.5px;color:var(--muted)}
+.seg button.on{background:var(--card);color:var(--a2);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.inp{border:2px solid var(--line);border-radius:11px;padding:7px 10px;background:var(--card);min-width:0}
+.inp:focus{outline:none;border-color:var(--a)}
+.w100{width:100%}.w4{width:4.5em}.w6{width:6.5em}.w9{width:9.5em}.w12{width:13em}.w16{width:17em}
+input[type=date].inp{width:10.2em;padding:6px 6px}
+input[type=time].inp{width:7em;padding:6px 6px}
+textarea.inp{width:100%;min-height:110px;resize:vertical;line-height:1.6}
+.fld{display:block;margin:0 0 10px}
+.fld>span{display:block;font-weight:800;font-size:13px;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:0 16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 14px}
+.ck{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.ck input[type=checkbox],.ck input[type=radio]{width:18px;height:18px;accent-color:var(--a)}
+.xbtn{width:30px;height:30px;border-radius:50%;color:var(--muted);font-weight:900;flex:none}
+.xbtn:hover{background:#ffe3e7;color:var(--r)}
+.note{background:var(--a3);border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+.warnbox{background:#fff3e0;color:#8a4b00;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:700;margin:0 0 12px}
+@media (prefers-color-scheme:dark){.warnbox{background:#3a2a12;color:#ffcf8a}}
+.badge{display:inline-block;font-size:11.5px;font-weight:800;border-radius:6px;padding:1px 6px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.badge.on{background:var(--a3);color:var(--a2);border-color:transparent}
+.tblw{overflow-x:auto;border-radius:12px;border:1px solid var(--line)}
+table.t{border-collapse:collapse;width:100%;background:var(--card)}
+.t th,.t td{border:1px solid var(--line);padding:5px 8px;font-size:14px;vertical-align:middle}
+.t th{background:var(--bg);font-size:13px;text-align:left}
+.t td.n,.t th.n{text-align:center}
+.t input.inp{padding:4px 6px;border-radius:8px}
+.empty{padding:28px 10px;text-align:center;color:var(--muted);font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:0 0 14px}
+.stat>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.stat b{display:block;font-size:24px;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:800}
+footer{margin-top:20px;text-align:center}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(640px,94vw);width:100%;background:var(--card);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+dialog::backdrop{background:rgba(10,20,30,.45)}
+.dlg-h{padding:14px 18px;font-weight:900;font-size:17px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dlg-b{padding:14px 18px;max-height:70vh;overflow:auto}
+.dlg-f{padding:12px 18px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:#1f2a30;color:#fff;padding:10px 18px;border-radius:999px;font-weight:800;transition:transform .25s;z-index:99;display:flex;gap:10px;align-items:center;max-width:92vw}
+#toast.on{transform:translate(-50%,0)}
+#toast button{color:#9ee7ff;font-weight:900}
+#print{display:none}
+@media print{
+  body{background:#fff}
+  .wrap,dialog,#toast{display:none!important}
+  #print{display:block;color:#000;font-family:"Hiragino Sans","Yu Gothic","Meiryo",sans-serif}
+}
+@media (max-width:560px){.card{padding:14px 12px}.logo{font-size:19px}}
+
+/* ===== このアプリ ===== */
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}.th button{border:2px solid var(--line);border-radius:14px;padding:10px 6px;font-weight:800;background:var(--card);text-align:center}.th button.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,var(--card))}.th i{display:block;font-style:normal;font-size:30px}
+.q1{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 7px;background:var(--card);width:100%;text-align:left}.q1 span:first-child{flex:1;min-width:0}.lv{font-size:12px;font-weight:800;border-radius:8px;padding:2px 8px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo" id="logo"><div class="ic">街</div><div>マチシラベ<small>地域学習シートと問いづくり</small></div></div>
+    <div class="hdr-r" id="hdrR"></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+  <footer class="small muted">データはこの端末（ブラウザ）の中だけに保存され、どこにも送信されません。ときどき「バックアップ」から書き出しを。</footer>
+</div>
+<div id="print"></div>
+<dialog id="dlg"></dialog>
+<div id="toast"><span id="toastMsg"></span><button id="toastBtn" class="hide"></button></div>
+<script>
+'use strict';
+/* ===== 共通の道具（_app-shell/base.js から入れたもの） ===== */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-3);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=a=>a.reduce((x,y)=>x+(+y||0),0);
+const pad2=n=>String(n).padStart(2,'0');
+const WD='日月火水木金土';
+const ymd=d=>`${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`;
+const parseD=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
+const jpD=s=>{if(!s)return '';const d=parseD(s);return `${d.getMonth()+1}/${d.getDate()}(${WD[d.getDay()]})`};
+let toastT;
+function toast(msg,btn,fn){const t=$('#toast');$('#toastMsg').textContent=msg;const b=$('#toastBtn');
+  if(btn){b.textContent=btn;b.classList.remove('hide');b.onclick=()=>{t.classList.remove('on');fn&&fn()}}else b.classList.add('hide');
+  t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('on'),btn?6000:2200)}
+function download(name,text,type='application/json'){const blob=text instanceof Blob?text:new Blob([text],{type:type+';charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function csvCell(v){v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+function downloadCSV(name,rows){download(name,'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\r\n'),'text/csv')}
+function pickFile(accept){return new Promise(res=>{const i=document.createElement('input');i.type='file';i.accept=accept||'';
+  i.onchange=()=>{const f=i.files[0];if(!f)return res(null);const r=new FileReader();r.onload=()=>res({name:f.name,text:r.result});r.readAsText(f)};i.click()})}
+/* ダイアログ：html を出して、ボタンの data-v を返す */
+function dialogOpen(title,body,buttons=[['閉じる','ghost','close']],onOpen){
+  return new Promise(res=>{const d=$('#dlg');
+    d.innerHTML=`<div class="dlg-h">${title}</div><div class="dlg-b">${body}</div><div class="dlg-f">${buttons.map(([t,c,v])=>`<button class="btn ${c}" data-v="${v}">${t}</button>`).join('')}</div>`;
+    d.onclick=e=>{const b=e.target.closest('[data-v]');if(b&&b.parentElement.classList.contains('dlg-f')){const bi=[...b.parentElement.children].indexOf(b);const v=buttons[bi]&&buttons[bi][2]!==undefined?buttons[bi][2]:b.dataset.v;const data={};$$('[name]',d).forEach(el=>data[el.name]=el.type==='checkbox'?el.checked:el.value);d.close();res({v,data})}};
+    d.oncancel=()=>res({v:'close',data:{}});
+    d.showModal();onOpen&&onOpen(d)})}
+async function confirmBox(msg,ok='OK',cls='main'){const r=await dialogOpen('確認',`<div style="white-space:pre-wrap;font-weight:700">${esc(msg)}</div>`,[['やめる','ghost','no'],[ok,cls,'yes']]);return r.v==='yes'}
+/* 印刷：#print に html を入れて印刷 */
+function printHTML(html,page='A4 portrait',margin='10mm'){
+  $('#print').innerHTML=html;let st=$('#pagecss');if(!st){st=document.createElement('style');st.id='pagecss';document.head.appendChild(st)}
+  st.textContent=`@page{size:${page};margin:${margin}}`;setTimeout(()=>window.print(),80)}
+/* 名簿の貼り付けを1行1人に（番号・タブ・カンマ区切りでもOK） */
+function parseRoster(text){return String(text||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map((l,i)=>{
+  const cells=l.split(/\t|,|，/).map(s=>s.trim()).filter(Boolean);let no='',name=cells[0]||'';
+  if(cells.length>=2&&/^\d+$/.test(cells[0])){no=cells[0];name=cells[1]}else{const m=l.match(/^(\d+)[\s.．、:：]+(.+)$/);if(m){no=m[1];name=m[2].trim()}}
+  return {no:no||String(i+1),name}}).filter(r=>r.name)}
+function registerSW(){if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+
+/* バックアップ（このアプリのデータだけを書き出し・読みこみ） */
+(function(){const ft=document.querySelector('footer');if(!ft||ft.querySelector('.bk-btn'))return;
+const seg=location.pathname.split('/').filter(s=>s&&!/\.html?$/.test(s));const slug=decodeURIComponent(seg[seg.length-1]||'app');
+const mine=k=>k===slug||k.startsWith(slug+'.')||k.startsWith(slug+'-')||k.startsWith(slug+'_');
+const b=document.createElement('button');b.className='btn sm ghost bk-btn';b.textContent='💾 バックアップ';b.style.marginLeft='6px';ft.appendChild(b);
+b.onclick=async()=>{const keys=Object.keys(localStorage).filter(mine);const r=await dialogOpen('バックアップ',`<p>この端末に保存されている「${esc(document.title.split('｜')[0])}」のデータを、ファイルに書き出したり、書き出したファイルからもどしたりできます。</p><p class="small muted">いま保存されているデータ：${keys.length}件。写真など一部のアプリの画像は入りません。</p>`,[['とじる','ghost',0],['ファイルからもどす','',2],['書き出す','main',1]]);
+ if(r.v===1){const data={};keys.forEach(k=>data[k]=localStorage.getItem(k));const d=new Date();download(`${slug}_バックアップ_${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}.json`,JSON.stringify({app:slug,at:d.toISOString(),data}))}
+ if(r.v===2){const f=await pickFile('.json,application/json');if(!f)return;let o;try{o=JSON.parse(f.text)}catch(e){toast('読みこめないファイルです');return}if(!o||!o.data||(o.app&&o.app!==slug)){toast('このアプリのバックアップではありません');return}if(!await confirmBox('いまのデータをバックアップの内容に置きかえます。よろしいですか？','もどす'))return;Object.keys(localStorage).filter(mine).forEach(k=>localStorage.removeItem(k));Object.entries(o.data).forEach(([k,v])=>{if(mine(k))localStorage.setItem(k,v)});location.reload()}}})();
+
+/*ZM ぞえもんのマーク*/(function(){if(document.querySelector('.zm-badge,.zm-foot'))return;const I='data:image/webp;base64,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';const st=document.createElement('style');st.textContent='.zm-badge{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 2px;border:1px solid #e7e5e4;border-radius:999px;background:#fff;color:#57534e;font-size:12px;font-weight:700;white-space:nowrap;line-height:1}.zm-badge img{width:28px;height:28px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-foot{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:#78716c}.zm-foot img{width:22px;height:22px;border-radius:50%;border:1px solid #d6d3d1;display:block}.zm-badge,.zm-foot a{text-decoration:none!important;cursor:pointer}.zm-badge{color:#57534e!important}.zm-foot a{display:inline-flex;align-items:center;gap:6px;color:inherit!important;padding:6px 8px}.zm-badge:focus-visible,.zm-foot a:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}@media print{.zm-badge,.zm-foot{display:none!important}}';document.head.appendChild(st);const h=document.querySelector('header.top');if(h){const b=document.createElement('a');b.className='zm-badge';b.href='https://www.instagram.com/zoemon123/';b.target='_blank';b.rel='noopener noreferrer';b.title='ぞえもんのInstagramをひらく';b.innerHTML='<img src="'+I+'" alt="ぞえもん">ぞえもん';h.appendChild(b)}const f=document.querySelector('footer');if(f){const d=document.createElement('div');d.className='zm-foot';d.innerHTML='<a href="https://www.instagram.com/zoemon123/" target="_blank" rel="noopener noreferrer" title="ぞえもんのInstagramをひらく"><img src="'+I+'" alt=""><span>ぞえもんの先生アプリ　© 2026 zoemon-lab</span></a>';f.appendChild(d)}})();/*/ZM*/
+
+/* ===== このアプリ ===== */
+/* ===== 共通：画面の小道具（appStart・data-b のつなぎこみ・data-act） ===== */
+const APP={o:null,pd:false,pend:false,on:false};let S={};
+const addD=(k,n)=>{const d=parseD(k);d.setDate(d.getDate()+n);return ymd(d)};
+const today=()=>ymd(new Date());
+const t5=s=>{const m=String(s||'').match(/^(\d{1,2}):(\d{2})/);return m?pad2(+m[1])+':'+m[2]:''};
+const tmin=s=>{const m=String(s||'').match(/(\d{1,2}):(\d{2})/);return m?+m[1]*60+ +m[2]:null};
+const seg1=(o,k)=>o==null?undefined:k[0]==='#'?o.find(x=>x.id===k.slice(1)):o[k];
+function getP(p){return p.split('.').reduce(seg1,S)}
+function setP(p,v){const a=p.split('.');const k=a.pop();const o=a.reduce(seg1,S);if(o)o[k]=v}
+function save(){try{const t=JSON.stringify(S);if(APP.o.write)APP.o.write(t);else localStorage.setItem(APP.o.key,t)}catch(e){toast('保存できませんでした（端末の空きが足りないかもしれません）')}}
+const F=(lab,html)=>`<label class="fld"><span>${lab}</span>${html}</label>`;
+const I=(p,o={})=>`<input class="inp ${o.c??(o.t==='date'||o.t==='time'?'':'w100')}" type="${o.t||'text'}" data-b="${p}" ${o.r?'data-r="1"':''} value="${esc(o.t==='time'?t5(getP(p)):getP(p)??'')}" ${o.ph?`placeholder="${esc(o.ph)}"`:''} ${o.x||''}>`;
+const TA=(p,o={})=>`<textarea class="inp" data-b="${p}" ${o.r?'data-r="1"':''} style="min-height:${o.h||70}px" ${o.ph?`placeholder="${esc(o.ph)}"`:''}>${esc(getP(p)??'')}</textarea>`;
+const OPT=(L,v)=>L.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];return `<option value="${esc(a)}" ${String(a)===String(v??'')?'selected':''}>${esc(b)}</option>`}).join('');
+const SEL=(p,L,o={})=>`<select class="inp ${o.c||''}" data-b="${p}" ${o.n?'data-n="1"':''} ${o.r===0?'':'data-r="1"'} ${o.x||''}>${OPT(L,getP(p))}</select>`;
+const CK=(p,lab,o={})=>`<label class="ck"><input type="checkbox" data-b="${p}" ${o.r===0?'':'data-r="1"'} ${getP(p)?'checked':''}>${lab}</label>`;
+const SEG=(p,L)=>`<div class="seg">${L.map(x=>{const [a,b]=Array.isArray(x)?x:[x,x];const on=String(getP(p)??'')===String(a);return `<button data-set="${p}" data-val="${esc(a)}" class="${on?'on':''}" aria-pressed="${on}">${esc(b)}</button>`}).join('')}</div>`;
+const B=(act,lab,c='')=>`<button class="btn ${c}" data-act="${esc(act)}">${lab}</button>`;
+const X=(act,l='消す')=>`<button class="xbtn" data-act="${esc(act)}" aria-label="${l}">×</button>`;
+function render(){const o=APP.o;const ae=document.activeElement;const fk=ae&&ae!==document.body&&(ae.dataset?.b||ae.id);const ss=ae?.tagName==='TEXTAREA'||ae?.type==='text'||ae?.type==='search'?ae.selectionStart:null;
+ $('#tabs').innerHTML=(o.tabs||[]).map(([k,n])=>`<button data-tab="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join('');
+ $('#main').innerHTML=(o.views[S.tab]||Object.values(o.views)[0])();
+ if(fk){const e=$$('[data-b]',$('#main')).find(x=>x.dataset.b===fk)||document.getElementById(fk);if(e&&e!==document.activeElement){e.focus({preventScroll:true});if(ss!=null)try{e.setSelectionRange(ss,ss)}catch(x){}}}
+ o.after?.()}
+/* 入力のあとの書きなおしは、ボタンを押している途中なら離すまで待つ（押したボタンが消えないように） */
+function later(){APP.pend=true;setTimeout(()=>{if(!APP.pd&&APP.pend){APP.pend=false;render()}},0)}
+function appStart(o){APP.o=o;S=o.def();try{const j=JSON.parse((o.raw!==undefined?o.raw:localStorage.getItem(o.key))||'null');if(j&&j.v===S.v)S={...S,...j}}catch(e){}
+ o.init?.();
+ if(APP.on)return render();APP.on=true;
+ document.addEventListener('pointerdown',()=>{APP.pd=true},true);['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{APP.pd=false;if(APP.pend)setTimeout(()=>{if(APP.pend){APP.pend=false;render()}},20)},true));
+ document.addEventListener('click',e=>{const t=e.target;let el;
+  if(el=t.closest('[data-tab]')){S.tab=el.dataset.tab;save();render();scrollTo(0,0);return}
+  if(el=t.closest('[data-set]')){const cur=getP(el.dataset.set);setP(el.dataset.set,typeof cur==='number'?+el.dataset.val:el.dataset.val);APP.o.chg?.(el.dataset.set,el.dataset.val);save();render();return}
+  if((el=t.closest('[data-act]'))&&!el.disabled){const a=el.dataset.act.split(':');const f=APP.o.act[a[0]];if(f)f(...a.slice(1),el)}});
+ document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.b){let v=t.type==='checkbox'?t.checked:t.value;if(t.type==='number'||t.type==='range'||t.dataset.n)v=v===''?'':+v;setP(t.dataset.b,v);APP.o.chg?.(t.dataset.b,v);save();if(t.dataset.r)later()}else APP.o.change?.(t,e)});
+ document.addEventListener('input',e=>APP.o.input?.(e.target,e));
+ $('#logo').onclick=()=>{S.tab=(o.tabs&&o.tabs[0]||[])[0]||S.tab;render()};
+ render();registerSW()}
+
+/* ===== 共通：リンク圧縮・コピー・カメラでQR読み取り ===== */
+async function pack(obj){const s=JSON.stringify(obj);try{const cs=new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'));const buf=new Uint8Array(await new Response(cs).arrayBuffer());let b='';buf.forEach(x=>b+=String.fromCharCode(x));return 'z'+btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){return 'j'+btoa(unescape(encodeURIComponent(s))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}}
+async function unpack(t){const k=t[0];const b=atob(t.slice(1).replace(/-/g,'+').replace(/_/g,'/'));if(k==='j')return JSON.parse(decodeURIComponent(escape(b)));const u=Uint8Array.from(b,c=>c.charCodeAt(0));const ds=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return JSON.parse(await new Response(ds).text())}
+async function copyText(t,msg){try{await navigator.clipboard.writeText(t);toast(msg||'コピーしました')}catch(e){dialogOpen('コピーしてください',`<textarea class="inp" style="min-height:140px;width:100%" readonly>${esc(t)}</textarea>`)}}
+const SCAN={stream:null,timer:null,det:null,busy:false,cv:document.createElement('canvas'),last:{}};
+async function scanStart(video,onText){try{if('BarcodeDetector'in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes('qr_code'))SCAN.det=new BarcodeDetector({formats:['qr_code']})}catch(e){SCAN.det=null}}
+ SCAN.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment',width:{ideal:1280},height:{ideal:960}},audio:false});video.srcObject=SCAN.stream;video.setAttribute('playsinline','');video.muted=true;await video.play();
+ SCAN.timer=setInterval(async()=>{if(SCAN.busy||video.readyState<2)return;SCAN.busy=true;try{let t=null;if(SCAN.det){try{const r=await SCAN.det.detect(video);if(r&&r[0])t=r[0].rawValue}catch(e){SCAN.det=null}}
+  if(t==null&&typeof QRD!=='undefined'){const W=Math.min(720,video.videoWidth),H=Math.round(video.videoHeight*W/video.videoWidth);SCAN.cv.width=W;SCAN.cv.height=H;const c=SCAN.cv.getContext('2d',{willReadFrequently:true});c.drawImage(video,0,0,W,H);t=QRD.decode(c.getImageData(0,0,W,H))}
+  if(t){const now=Date.now();if(!SCAN.last[t]||now-SCAN.last[t]>4000){SCAN.last[t]=now;onText(t)}}}finally{SCAN.busy=false}},200);return true}catch(e){toast('カメラを使えませんでした：'+(e.name==='NotAllowedError'?'カメラの使用を許可してください':e.message));scanStop();return false}}
+function scanStop(){clearInterval(SCAN.timer);SCAN.timer=null;if(SCAN.stream)SCAN.stream.getTracks().forEach(t=>t.stop());SCAN.stream=null}
+function shareURL(key,code){return location.href.split('#')[0].split('?')[0]+'#'+key+'='+code}
+
+/* テーマ：[絵, 名前, 見る物, {名詞}] */
+const TH=[['🍜','食べ物・市場','朝ごはん|市場で売っている野菜|お茶や飲み物|お祝いの料理'],['🚌','交通・乗り物','地下鉄やバス|自転車やバイク|駅の案内|道路の信号'],['🏛️','歴史・古い建物','古い建物|街の名前の由来|銅像や記念碑|昔の市場や港'],['💧','水・川・自然','川や池|飲み水|公園の木や花|雨の流れる道'],['♻️','ごみ・環境','ごみの分け方|空気のよごれ|リサイクルの箱|レジ袋'],['🗣️','言葉・文字','看板の文字|方言やあいさつ|店の名前|駅の放送'],['🏫','学校・子ども','学校の1日|子どもの遊び|放課後の習いごと|給食やお昼ごはん'],['🏭','仕事・工場','この街で作っている物|夜に働く人|屋台や小さな店|宅配の仕事'],['🎉','祭り・行事','新年の行事|街の祭り|結婚のお祝い|季節のかざり'],['🏠','住まい・くらし','マンションの形|ベランダや窓|冷房や暖房|近所づきあい'],['🌤️','気候・服','1年の気温と雨|暑い日のくふう|雨の日の服|季節の変わり目'],['🤝','日本とのつながり','日本の店や会社|日本の食べ物|日本語の看板|日本から来た人の歴史']];
+/* 問いの形：[レベル, 文] {x}=見る物 {c}=街 */
+const QF=[[1,'{c}の{x}には、どんな種類があるか'],[1,'{c}の{x}は、いつからあるか'],[1,'{x}は、どこに多いか（地図にするとどうなるか）'],[2,'{x}は、日本とどこがにていて、どこがちがうか'],[2,'{x}は、10年前・20年前とくらべて、どう変わったか'],[2,'{x}は、だれが、どんなくふうで支えているか'],[3,'なぜ{c}では、{x}がこのような形になったのか'],[3,'{x}がなくなったら、街のくらしはどう変わるか'],[3,'{c}の{x}をもっとよくするには、どうすればよいか'],[3,'{x}から、{c}の人が大切にしていることが見えるか']];
+const LV={1:['調べればわかる','#dbeafe','#1e40af'],2:['くらべて考える','#fef3c7','#92400e'],3:['自分の考えがいる','#fce7f3','#9d174d']};
+const def=()=>({v:1,tab:'q',L:[],cur:'',c:'',th:0,x:'',lv:0,sd:1,nm:''});
+const nw=q=>({id:uid(),q,h:'',c:S.c,th:TH[S.th][1],S:[],cp:['','','','','','','',''],w:{},o:{},ans:'',ev:['','',''],nx:'',dt:today()});
+const cu=()=>S.L.find(x=>x.id===S.cur)||S.L[0];
+const xs=()=>{const a=TH[S.th][2].split('|');return S.x.trim()?[S.x.trim()]:a};
+function qs(){const o=[];xs().forEach((x,i)=>QF.forEach((f,j)=>{if(+S.lv&&f[0]!==+S.lv)return;const h=((i*7+j*13+S.sd*5)%17)+j*.01;o.push({l:f[0],t:f[1].replace(/\{x\}/g,x).replace(/\{c\}/g,S.c||'この街'),h})}));return o.sort((a,b)=>a.h-b.h).slice(0,9).sort((a,b)=>a.l-b.l)}
+/* 問いを見直す手がかり */
+function chk(q){const o=[];const t=q.trim();if(!t)return o;const ok=(b,y,n)=>o.push([b,b?y:n]);ok(t.length>=12,'くわしさ：十分です','もう少しくわしく。「だれの」「いつの」「どこの」を入れてみよう');ok(!/(どんな|何が).{0,6}(有名|ある)|とは何か$|について$/.test(t),'調べる方向が決まっています','「〜について」「何がある」だけだと、一覧で終わりがち。「なぜ」「どうちがう」を足してみよう');ok(/なぜ|どう|くら|ちが|変わ|どこ|だれ|いつ|どれくらい|何人|種類/.test(t),'問いの言葉が入っています','「なぜ・どう・どこ・だれが」を入れてみよう');ok(!/(?:べき|よくない|悪い|ひどい|すごい|おかしい|変だ)/.test(t),'決めつけの言葉はありません','はじめから決めつけていないかな？ 相手の文化の見方も想像しよう');ok(!/世界|人類|すべて|全部の国/.test(t),'広さがちょうどよさそうです','大きすぎるかも。1つの通り・1つの店・1つの時代にしぼってみよう');return o}
+const VIEWS={q(){return `<div class="card"><h2>① 街とテーマ</h2><div class="row" style="margin-bottom:10px"><label class="ck">調べる街 ${I('c',{c:'w12',r:1,ph:'街の名前'})}</label></div><div class="th">${TH.map((t,i)=>`<button data-act="th:${i}" class="${+S.th===i?'on':''}"><i>${t[0]}</i>${t[1]}</button>`).join('')}</div></div><div class="card"><h2>② 問いをえらぶ <span class="r">${B('sd','🎲 ほかの問い','sm')}</span></h2><div class="row" style="margin-bottom:10px"><label class="ck">気になる物 ${I('x',{c:'w16',r:1,ph:TH[S.th][2].split('|')[0]})}</label>${SEG('lv',[[0,'ぜんぶ'],[1,'入り口'],[2,'くらべる'],[3,'考える']])}</div>${qs().map(q=>`<button class="q1" data-act="pick:${esc(q.t)}"><span><b>${esc(q.t)}</b></span><span class="lv" style="background:${LV[q.l][1]};color:${LV[q.l][2]}">${LV[q.l][0]}</span></button>`).join('')}<div class="row" style="margin-top:8px">${B('own','自分で問いを書く','')}</div><p class="small muted">そのまま使うより、自分の言葉に変えたほうが、調べたくなる問いになります。</p></div>`},
+ s(){const s=cu();if(!s)return `<div class="card"><div class="empty">「問い」でえらぶと、シートができます<br>${B('demo','見本を見る','sm ghost')}</div></div>`;const i=`L.#${s.id}.`;const C=chk(s.q);return `<div class="card"><h2>${S.L.length>1?`<select class="inp" data-b="cur" data-r="1" style="max-width:100%">${OPT(S.L.map(x=>[x.id,x.q.slice(0,30)]),s.id)}</select>`:'シート'}<span class="r">${B('del','消す','sm ghost')}</span></h2>${F('問い',TA(i+'q',{h:60,r:1}))}${C.map(c=>`<div class="small" style="color:${c[0]?'#16a34a':'#d97706'};font-weight:700">${c[0]?'✓':'💡'} ${c[1]}</div>`).join('')}<div style="margin-top:10px">${F('予想（たぶんこうだと思う・そのわけ）',TA(i+'h',{h:60}))}</div></div>
+ <div class="card"><h2>調べたこと <span class="sub">${s.S.length}こ</span><span class="r">${B('sa','＋ 足す','sm main')}</span></h2>${s.S.map((x,n)=>`<div style="border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 8px"><div class="row">${SEL(i+`S.${n}.k`,['本','ウェブ','見学','インタビュー','写真','アンケート'])}<span style="flex:1;min-width:150px">${I(i+`S.${n}.s`,{ph:'どこから（書名・サイト名・場所・人）'})}</span>${I(i+`S.${n}.d`,{t:'date'})}${X('sd2:'+n)}</div><div style="margin-top:6px">${TA(i+`S.${n}.t`,{h:56,ph:'わかったこと（自分の言葉で）'})}</div></div>`).join('')||'<p class="small muted">どこで知ったかを、いっしょに残しておこう。</p>'}${s.S.length===1?'<p class="small b" style="color:#d97706">💡 ちがう種類の資料をもう1つ見ると、本当かどうか確かめられます。</p>':''}${s.S.length>1&&new Set(s.S.map(x=>x.k)).size===1?'<p class="small b" style="color:#d97706">💡 同じ種類の資料ばかりです。見学やインタビューも入れてみよう。</p>':''}</div>
+ <div class="card"><h2>日本とくらべる</h2><div class="tblw"><table class="t"><tr><th></th><th>${esc(s.c||'この街')}</th><th>日本（自分の知っている街）</th></tr>${['見た目・形','使う人・時間','くふう','理由（気候・歴史・考え方）'].map((r,n)=>`<tr><td><b>${r}</b></td><td>${TA(i+`cp.${n*2}`,{h:46})}</td><td>${TA(i+`cp.${n*2+1}`,{h:46})}</td></tr>`).join('')}</table></div><p class="small muted">「変わっている」で終わらせず、「なぜそうすると便利なのか」まで考えよう。</p></div>
+ <div class="card"><h2>まとめ</h2>${F('問いへの答え（1文で）',TA(i+'ans',{h:50,r:1}))}${[0,1,2].map(n=>F(`そう言える理由 ${n+1}`,I(i+'ev.'+n,{r:1}))).join('')}${F('まだわからないこと・次に調べたいこと',I(i+'nx',{r:1}))}<div class="row">${B('tk','発表の骨組みをコピー','main')}${B('ps','シートを印刷','')}</div></div>`},
+ pr(){return `<div class="card"><h2>白紙のシートを印刷</h2><p class="small muted">街の名前：${esc(S.c||'（空らん）')}</p><div class="row">${B('p1','問いづくりシート','main')}${B('p2','見学メモ（五感）','main')}${B('p3','インタビュー用紙','main')}${B('p4','日本とくらべる表','main')}${B('p5','発表の骨組み','main')}</div></div><div class="card"><h2>外に出るとき・人に聞くとき</h2><ul style="margin:0;padding-left:1.3em;line-height:1.9"><li>大人といっしょに。行く所と帰る時間を伝えてから。</li><li>写真は、人の顔が大きく写るなら先に聞く。とってはいけない場所もあります。</li><li>国によっては、地図・測量・橋や駅などの撮影に決まりがあります。先生が先に確かめてください。</li><li>インタビューは「学校の学習で聞いています」から。名前を書いてよいかも聞く。</li><li>ウェブの文章は写さず、自分の言葉で。見た日も書く。</li></ul></div>`}};
+const bx=(t,h,s)=>`<div style="border:.3mm solid #666;border-radius:3mm;padding:2.5mm 4mm;height:${h}mm;margin-top:3mm;box-sizing:border-box;font-size:12pt"><b>${t}</b>${s?`<div style="font-size:10.5pt;line-height:1.7;white-space:pre-wrap">${s}</div>`:''}</div>`;
+const hd=t=>`<div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:18pt">${t}</b><span style="font-size:11pt">　　年　　組　名前（　　　　　　　　　）</span></div>`;
+const talk=s=>`【はじめ】みなさんは、${s.c||'この街'}の「${s.th}」について、こう思ったことはありませんか。\n「${s.q}」\n【予想】私は、はじめ「${s.h||'＿＿＿'}」と考えていました。\n【調べ方】${[...new Set(s.S.map(x=>x.k))].join('・')||'＿＿＿'}で調べました。\n【答え】答えは「${s.ans||'＿＿＿'}」です。\n【理由】${s.ev.map((e,i)=>e?`${['1つ目','2つ目','3つ目'][i]}は「${e}」です。`:'').join('')||'＿＿＿'}\n【日本とくらべて】${s.cp[0]||s.cp[1]?`${s.c||'この街'}では「${s.cp[0]||'＿＿'}」、日本では「${s.cp[1]||'＿＿'}」です。`:'＿＿＿'}\n【おわり】まだわからないのは「${s.nx||'＿＿＿'}」です。これからも調べてみたいです。\n【参考】${s.S.map(x=>`${x.s}（${x.k}・${(x.d||'').replace(/-/g,'/')}）`).join('、')||'＿＿＿'}`;
+const ACT={th(i){S.th=+i;S.x='';save();render()},sd(){S.sd=(S.sd+1)%17;save();render()},pick(...a){mk(a.filter(x=>typeof x==='string').join(':'))},async own(){const {v,data}=await dialogOpen('自分の問い',`<textarea class="inp w100" name="q" placeholder="例：なぜ、この街の朝ごはんは外で食べる人が多いのか"></textarea>`,[['やめる','ghost','close'],['これで調べる','main','ok']]);if(v==='ok'&&data.q.trim())mk(data.q.trim())},async del(){const s=cu();if(await confirmBox('このシートを消しますか？','消す','warn')){S.L=S.L.filter(x=>x!==s);S.cur='';save();render()}},sa(){cu().S.push({k:'ウェブ',s:'',d:today(),t:''});save();render()},sd2(i){const L=cu().S,o=L.splice(+i,1)[0];save();render();toast('消しました','もどす',()=>{L.splice(+i,0,o);save();render()})},tk(){copyText(talk(cu()),'コピーしました')},
+ ps(){const s=cu();printHTML(`${hd('マチシラベ シート')}${bx('問い',22,esc(s.q))}${bx('予想',24,esc(s.h))}<div style="border:.3mm solid #666;border-radius:3mm;padding:2.5mm 4mm;margin-top:3mm;font-size:12pt"><b>調べたこと</b>${s.S.map(x=>`<div style="font-size:10.5pt;margin-top:1.5mm">・${esc(x.t)} <span style="color:#555">（${x.k}：${esc(x.s)}）</span></div>`).join('')||'<div style="height:40mm"></div>'}</div>${cmp(s,13)}${bx('答え',20,esc(s.ans))}${bx('理由',30,s.ev.filter(Boolean).map((e,i)=>`${i+1}. ${esc(e)}`).join('\n'))}${bx('次に調べたいこと',18,esc(s.nx))}`,'A4 portrait','13mm')},
+ p1(){printHTML(`${hd('問いづくりシート')}<p style="font-size:12pt;margin:2mm 0">街：<b>${esc(S.c||'　　　　　　　')}</b>　　テーマ：<b>${TH[S.th][1]}</b></p>${bx('① 気になる物を、5つ書こう',34)}${bx('② 1つえらんで、「なぜ」「どう」「だれが」「いつから」で問いを5つ作ろう',62)}${bx('③ いちばん調べたい問い',24)}<div style="font-size:11.5pt;margin:3mm 2mm;line-height:1.9">□ 一言で答えが終わらない　□ この街で調べられる　□ 決めつけていない　□ 大きすぎない　□ 自分が知りたい</div>${bx('④ 予想と、そのわけ',34)}${bx('⑤ どうやって調べる？（本・ウェブ・見学・人に聞く）',34)}`,'A4 portrait','13mm')},
+ p2(){printHTML(`${hd('見学メモ')}<p style="font-size:12pt;margin:2mm 0">場所（　　　　　　　　　　　　）　日時（　　月　　日　　時ごろ）　天気（　　　）</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:0 3mm">${['👀 見えた物・色・形','👂 聞こえた音・言葉','👃 におい','✋ さわった感じ・温度','🔢 数えた物（　　　が　　　）','❓ ふしぎに思ったこと'].map(t=>bx(t,42)).join('')}</div>${bx('✏️ スケッチ（大きさがわかるように、手や人もかく）',78)}`,'A4 portrait','13mm')},
+ p3(){printHTML(`${hd('インタビュー用紙')}<p style="font-size:12pt;line-height:2;margin:2mm 0">「こんにちは。学校の学習で、${esc(S.c||'この街')}のことを調べています。5分ほど、お話を聞いてもいいですか。」</p><p style="font-size:12pt">話してくれた人（　　　　　　　　　　）　お仕事など（　　　　　　　　　　）　名前を書いてよい（はい・いいえ）</p>${['1. いつから、ここにいますか／していますか。','2. 昔とくらべて、変わったことは何ですか。','3. くふうしていること・大変なことは何ですか。','4. 自分の質問：','5. 自分の質問：'].map(t=>bx(t,31)).join('')}<p style="font-size:12pt">「教えてくださって、ありがとうございました。」</p>${bx('聞いて、いちばんおどろいたこと',24)}`,'A4 portrait','13mm')},
+ p4(){printHTML(`${hd('日本とくらべる')}<p style="font-size:12pt">くらべる物：＿＿＿＿＿＿＿＿＿＿＿＿＿＿</p>${cmp({c:S.c,cp:Array(8).fill('')},40)}${bx('くらべて気づいたこと（なぜ、ちがうのだろう）',48)}`,'A4 portrait','13mm')},p5(){printHTML(`${hd('発表の骨組み')}${[['はじめ（問い）',24],['予想',22],['調べ方',20],['答え',24],['理由 1',24],['理由 2',24],['日本とくらべて',30],['おわり（まだわからないこと）',24],['参考にした物（書名・サイト名・見た日・聞いた人）',28]].map(x=>bx(...x)).join('')}`,'A4 portrait','12mm')},
+ demo(){S.c=S.c||'○○市';S.th=0;const s=nw('なぜ、この街では朝ごはんを外で買う人が多いのか');Object.assign(s,{h:'家で作るより安くて早いからだと思う',S:[{k:'見学',s:'駅前の朝の屋台',d:today(),t:'7時から8時に30人ならんでいた。会社へ行く人が多い。'},{k:'インタビュー',s:'店の人',d:today(),t:'20年前から同じ場所。朝5時に作り始める。'}],cp:['屋台や小さな店で買う','家で食べる人が多い','通勤の人・6時〜9時','家族・家を出る前','すぐ食べられる形','前の日に用意する','朝が早く、暑い','電車の時間が長い'],ans:'朝が早い街で、安くて温かい物をすぐ食べられる店が、家の台所の代わりになっているから',ev:['1食の値段が安い','1分で受け取れる','同じ店に毎日行き、店の人と話している'],nx:'店がへっている所もあるのか'});S.L.push(s);S.cur=s.id;S.tab='s';save();render()}};
+const cmp=(s,h)=>{const c='border:.25mm solid #777;padding:1.5mm 2.5mm;vertical-align:top';return `<table style="width:100%;border-collapse:collapse;font-size:11pt;margin-top:3mm"><tr><th style="${c};width:30mm"></th><th style="${c}">${esc(s.c||'この街')}</th><th style="${c}">日本</th></tr>${['見た目・形','使う人・時間','くふう','理由'].map((r,n)=>`<tr><th style="${c}">${r}</th><td style="${c};height:${h}mm">${esc(s.cp[n*2])}</td><td style="${c}">${esc(s.cp[n*2+1])}</td></tr>`).join('')}</table>`};
+function mk(q){const s=nw(q);S.L.push(s);S.cur=s.id;S.tab='s';save();render();scrollTo(0,0)}
+appStart({key:'machi-shirabe.v1',def,tabs:[['q','問い'],['s','シート'],['pr','印刷']],views:VIEWS,act:ACT,init(){S.tab=S.L.length?'s':'q'}});
+</script>
+</body>
+</html>
